@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"/>
+
+        <div class="row my-5">
+            <div class="col-md-6 offset-md-3 text-center">
+                <div class="card p-4">
+                    <p>Registro de usuarios — pendiente (no cubierto en los recursos de Lec02 a Lec09; el usuario aún es en memoria en <code>ProjectConfig</code>).</p>
+                    <a th:href="@{/login}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]</a>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>
