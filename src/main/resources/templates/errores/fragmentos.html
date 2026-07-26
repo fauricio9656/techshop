@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <!-- Fragmento usado por CarritoController cuando /carrito/agregar falla (ej. sin stock) -->
+        <div th:fragment="errorMensaje" class="alert alert-danger m-3" role="alert">
+            <i class="fa-solid fa-bomb"></i> [[${errorMensaje}]]
+        </div>
+    </body>
+</html>
