@@ -21,4 +21,13 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     @Query(nativeQuery = true,
             value = "SELECT * FROM producto p WHERE p.precio BETWEEN :precioInf AND :precioSup ORDER BY p.precio ASC")
     public List<Producto> consultaSQL(BigDecimal precioInf, BigDecimal precioSup);
+
+    //Consulta ampliada (Practica #2): productos activos de una categoria cuya descripcion contenga el texto buscado,
+    //ordenados por precio ascendente. Combina JOIN con Categoria + filtro de texto + filtro de activo.
+    @Query("SELECT p FROM Producto p JOIN p.categoria c "
+            + "WHERE c.idCategoria = :idCategoria "
+            + "AND LOWER(p.descripcion) LIKE LOWER(CONCAT('%', :texto, '%')) "
+            + "AND p.activo = true "
+            + "ORDER BY p.precio ASC")
+    public List<Producto> consultaAmpliada(Integer idCategoria, String texto);
 }

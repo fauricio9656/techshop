@@ -69,8 +69,40 @@
             <div th:replace="~{consultas/fragmentos :: formConsulta('primary',#{consultas.derivadas},'/consultas/consultaDerivada')}"/>
             <div th:replace="~{consultas/fragmentos :: formConsulta('warning',#{consultas.jpql},'/consultas/consultaJPQL')}"/>
             <div th:replace="~{consultas/fragmentos :: formConsulta('success',#{consultas.sql},'/consultas/consultaSQL')}"/>
-            <div class='card'><p>Acá va su Práctica #2</p></div>
+            <div th:replace="~{consultas/fragmentos :: formConsultaAmpliada}"/>
         </section>
+
+        <!-- Práctica #2: consulta ampliada (JPQL con JOIN Producto-Categoria + filtro de texto + filtro de activo) -->
+        <div th:fragment='formConsultaAmpliada'>
+            <form method="post" th:action='@{/consultas/consultaAmpliada}' class='was-validated'>
+                <div class='card p-2'>
+                    <div class="card-header text-center text-white bg-danger">
+                        <h5>[[#{consultas.ampliada}]]</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class='mb-3'>
+                            <label>[[#{producto.categoria}]]</label>
+                            <select name='idCategoria' class='form-control' required>
+                                <option th:each="c : ${categorias}"
+                                        th:value="${c.idCategoria}"
+                                        th:selected="${idCategoria != null and idCategoria.equals(c.idCategoria)}"
+                                        th:text="${c.descripcion}">Categoría</option>
+                            </select>
+                        </div>
+                        <div class='mb-3'>
+                            <label>[[#{consultas.texto}]]</label>
+                            <input type="text" name='texto' th:value='${texto}'
+                                   class='form-control' minlength="1" required/>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center">
+                        <button type='submit' class='btn btn-danger text-white'>
+                            <i class='fa-solid fa-magnifying-glass'></i> [[#{consultas.ampliada}]]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
 
         <div th:fragment='formConsulta(colorForm, textoForm, urlForm)'>
             <form method="post" th:action='@{${urlForm}}' class='was-validated'>

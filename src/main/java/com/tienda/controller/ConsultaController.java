@@ -1,5 +1,6 @@
 package com.tienda.controller;
 
+import com.tienda.service.CategoriaService;
 import com.tienda.service.ProductoService;
 import java.math.BigDecimal;
 import org.springframework.stereotype.Controller;
@@ -14,15 +15,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class ConsultaController {
 
     private final ProductoService productoService;
+    private final CategoriaService categoriaService;
 
-    public ConsultaController(ProductoService productoService) {
+    public ConsultaController(ProductoService productoService, CategoriaService categoriaService) {
         this.productoService = productoService;
+        this.categoriaService = categoriaService;
     }
 
     @GetMapping("/listado")
     public String listado(Model model) {
         var productos = productoService.getProductos(false);
         model.addAttribute("productos", productos);
+        model.addAttribute("categorias", categoriaService.getCategorias(true));
         return "/consultas/listado";
     }
 
@@ -34,6 +38,7 @@ public class ConsultaController {
         model.addAttribute("productos", productos);
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
+        model.addAttribute("categorias", categoriaService.getCategorias(true));
         return "/consultas/listado";
     }
 
@@ -45,6 +50,7 @@ public class ConsultaController {
         model.addAttribute("productos", productos);
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
+        model.addAttribute("categorias", categoriaService.getCategorias(true));
         return "/consultas/listado";
     }
 
@@ -56,6 +62,20 @@ public class ConsultaController {
         model.addAttribute("productos", productos);
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
+        model.addAttribute("categorias", categoriaService.getCategorias(true));
+        return "/consultas/listado";
+    }
+
+    // Practica #2: consulta ampliada de productos, por categoria y texto en la descripcion
+    @PostMapping("/consultaAmpliada")
+    public String consultaAmpliada(@RequestParam() Integer idCategoria,
+            @RequestParam() String texto,
+            Model model) {
+        var productos = productoService.consultaAmpliada(idCategoria, texto);
+        model.addAttribute("productos", productos);
+        model.addAttribute("idCategoria", idCategoria);
+        model.addAttribute("texto", texto);
+        model.addAttribute("categorias", categoriaService.getCategorias(true));
         return "/consultas/listado";
     }
 }
