@@ -6,8 +6,10 @@ import jakarta.validation.Valid;
 import java.util.Locale;
 import java.util.NoSuchElementException;
 import org.springframework.context.MessageSource;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,9 +38,21 @@ public class ConstanteController {
     }
 
     @PostMapping("/guardar")
-    public String guardar(@Valid Constante constante, RedirectAttributes redirectAttributes) {
-        constanteService.save(constante);
-        redirectAttributes.addFlashAttribute("todoOk", messageSource.getMessage("mensaje.actualizado", null, Locale.getDefault()));
+    public String guardar(@Valid Constante constante, BindingResult errores, RedirectAttributes redirectAttributes) {
+        String titulo = "todoOk";
+        String detalle = "mensaje.actualizado";
+        if (errores.hasErrors()) {
+            titulo = "error"; // Atributo o valor vacío, o más largo que la columna
+            detalle = "constante.error05";
+        } else {
+            try {
+                constanteService.save(constante);
+            } catch (DataIntegrityViolationException e) {
+                titulo = "error"; // La tabla no permite dos constantes con el mismo atributo
+                detalle = "constante.error04";
+            }
+        }
+        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(detalle, null, Locale.getDefault()));
         return "redirect:/constante/listado";
     }
 

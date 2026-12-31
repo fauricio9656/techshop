@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -34,7 +35,10 @@ public class UsuarioRolController {
         // Usa el método existente en UsuarioService
         Usuario usuario = usuarioService.getUsuarioPorUsername(username).orElse(null);
         
-        model.addAttribute("usuario", usuario);
+        // El formulario de búsqueda necesita siempre un objeto usuario, aunque no se encuentre
+        model.addAttribute("usuario", usuario != null ? usuario : new Usuario());
+        model.addAttribute("noEncontrado", usuario == null);
+        model.addAttribute("usernameBuscado", username);
 
         if (usuario != null) {
             // Obtener todos los nombres de roles
@@ -53,8 +57,8 @@ public class UsuarioRolController {
         return "usuario_rol/mantenimiento"; // Vuelve a la misma página
     }
 
-    // 3. Endpoint para agregar un rol
-    @GetMapping("/agregar")
+    // 3. Endpoint para agregar un rol (POST: cambia datos y Spring Security exige el token CSRF)
+    @PostMapping("/agregar")
     public String agregarRol(@RequestParam("username") String username, 
                              @RequestParam("nombreRol") String nombreRol) {
         
@@ -64,8 +68,8 @@ public class UsuarioRolController {
         return "redirect:/usuario_rol/buscar?username=" + username; 
     }
 
-    // 4. Endpoint para eliminar un rol
-    @GetMapping("/eliminar")
+    // 4. Endpoint para eliminar un rol (POST, por lo mismo que agregar)
+    @PostMapping("/eliminar")
     public String eliminarRol(@RequestParam("username") String username, 
                               @RequestParam("idRol") Integer idRol) {
         
