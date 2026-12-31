@@ -9,7 +9,11 @@ SC-403 (Desarrollo de Aplicaciones Web y Patrones) — Universidad Fidélitas.
   derivadas, JPQL y SQL nativo).
 - CRUD completo de Categorías y Productos, con carga de imágenes a Firebase Storage.
 - Internacionalización: español, inglés, francés y portugués.
-- Autenticación y autorización con Spring Security (roles `ADMIN`, `VENDEDOR`, `USUARIO`).
+- Autenticación y autorización con Spring Security (roles `ADMIN`, `VENDEDOR`, `USUARIO`),
+  con usuarios y roles guardados en la base de datos.
+- Registro de usuario con activación por enlace enviado al correo.
+- Carrito de compras y facturación.
+- Mantenimiento de usuarios, de constantes y de los roles de cada usuario.
 
 ## Stack
 
@@ -57,6 +61,5 @@ src/main/resources/
 
 ## Pendiente
 
-- Carrito de compras y facturación.
-- Gestión de usuarios y roles persistida en base de datos (actualmente en memoria).
-- Registro de usuario.
+- Configurar un correo real para el registro: `application.properties` trae valores de ejemplo (#2).
+- Probar en el navegador, con datos reales, las constantes y la asignación de roles (#3).
