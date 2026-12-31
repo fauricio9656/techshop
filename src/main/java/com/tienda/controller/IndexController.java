@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class IndexController {
@@ -27,6 +28,12 @@ public class IndexController {
         var categorias = categoriaService.getCategorias(true);
         model.addAttribute("categorias", categorias);
         return "/index";
+    }
+
+    // Sirve para cualquier método: si se niega un POST, Spring Security llega aquí también con POST
+    @RequestMapping("/acceso_denegado")
+    public String accesoDenegado() {
+        return "acceso_denegado";
     }
 
     @GetMapping("/consultas/{idCategoria}")

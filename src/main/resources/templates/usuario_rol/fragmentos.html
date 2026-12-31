@@ -70,11 +70,11 @@
                         <tbody>
                             <tr th:each="rol : ${rolesAsignados}">
                                 <td>[[${rol.rol}]]</td> <td sec:authorize="hasRole('ROLE_ADMIN')" class="text-end">
-                                    <form method="get" th:action="@{/usuario_rol/eliminar}">
+                                    <form method="post" th:action="@{/usuario_rol/eliminar}">
                                         <input type="hidden" name="idRol" th:value="${rol.idRol}"/>
                                         <input type="hidden" name="username" th:value="${usuario.username}"/>
                                         <button class="btn btn-sm btn-danger" type="submit"
-                                                title="[[#{accion.eliminar_rol}]]">
+                                                th:title="#{accion.eliminar_rol}">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </form> 
@@ -99,11 +99,11 @@
                         <tbody>
                             <tr th:each="rol : ${rolesDisponibles}">
                                 <td>[[${rol}]]</td> <td sec:authorize="hasRole('ROLE_ADMIN')" class="text-end">
-                                    <form method="get" th:action="@{/usuario_rol/agregar}">
+                                    <form method="post" th:action="@{/usuario_rol/agregar}">
                                         <input type="hidden" name="nombreRol" th:value="${rol}"/> 
                                         <input type="hidden" name="username" th:value="${usuario.username}"/>
                                         <button class="btn btn-sm btn-success" type="submit"
-                                                title="[[#{accion.agregar_rol}]]">
+                                                th:title="#{accion.agregar_rol}">
                                             <i class="fas fa-plus"></i>
                                         </button>
                                     </form>                                            
@@ -116,8 +116,8 @@
         </div>
     </div>
     
-    <div class="alert alert-warning" role="alert" th:if="${usuario == null and #request.getParameter('username') != null}">
-        <i class="fas fa-exclamation-triangle"></i> No se encontró ningún usuario con el nombre de usuario **[[${#request.getParameter('username')}]]**.
+    <div class="alert alert-warning" role="alert" th:if="${noEncontrado}">
+        <i class="fas fa-exclamation-triangle"></i> No se encontró ningún usuario con el nombre de usuario <strong>[[${usernameBuscado}]]</strong>.
     </div>
 
 </section>
